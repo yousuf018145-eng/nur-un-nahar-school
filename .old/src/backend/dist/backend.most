@@ -1,0 +1,431 @@
+// Version: 1.0.0
+type AdmissionApplicationId__525589211 = Id__389469852;
+type AdmissionApplication__202560512 =
+  {
+    address : Text;
+    dateOfBirth : Text;
+    fatherName : Text;
+    id : AdmissionApplicationId__525589211;
+    motherName : Text;
+    phone : Text;
+    schoolClass : Text;
+    studentId : ?Id__389469852;
+    studentName : Text;
+    submittedAt : Timestamp__301639476
+  };
+type AdmitCardId__132592899 = Id__389469852;
+type AdmitCard__683280072 =
+  {
+    createdAt : Timestamp__301639476;
+    examDate : Text;
+    examId : ExamId__730086814;
+    id : AdmitCardId__132592899;
+    roomNumber : Text;
+    seatNumber : Text;
+    studentId : Id__389469852
+  };
+type Article__129739089 =
+  {
+    body : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    publishDate : Text;
+    title : Text
+  };
+type AttendanceId__1047620299 = Id__389469852;
+type AttendanceRecord__699091857 =
+  {
+    createdAt : Timestamp__301639476;
+    date : Text;
+    id : AttendanceId__1047620299;
+    personId : Id__389469852;
+    personType : PersonType__1064529748;
+    present : Bool
+  };
+type DailyExpenseId__194716808 = Id__389469852;
+type DailyExpense__657772989 =
+  {
+    amount : Nat;
+    category : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    id : DailyExpenseId__194716808
+  };
+type DailyIncomeId__47541136 = Id__389469852;
+type DailyIncome__237914219 =
+  {
+    amount : Nat;
+    category : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    id : DailyIncomeId__47541136
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DonationId__255618740 = Id__389469852;
+type Donation__945508566 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    donorName : Text;
+    id : DonationId__255618740
+  };
+type ExamId__730086814 = Id__389469852;
+type ExamResultId__377536887 = Id__389469852;
+type ExamResult__911915475 =
+  {
+    createdAt : Timestamp__301639476;
+    examId : ExamId__730086814;
+    grade : Text;
+    id : ExamResultId__377536887;
+    marks : Nat;
+    studentId : Id__389469852;
+    subject : Text;
+    totalMarks : Nat
+  };
+type Exam__281711060 =
+  {
+    createdAt : Timestamp__301639476;
+    endDate : Text;
+    id : ExamId__730086814;
+    name : Text;
+    schoolClass : Text;
+    startDate : Text;
+    year : Nat
+  };
+type Faq__41576200 =
+  {
+    answer : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    question : Text
+  };
+type FeePaymentId__753610768 = Id__389469852;
+type FeePayment__582524145 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    id : FeePaymentId__753610768;
+    receiptNo : Text;
+    studentId : Id__389469852
+  };
+type GalleryImage__712802670 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : Id__389469852;
+    imageUrl : Text;
+    title : Text
+  };
+type IDCardId__441406233 = Id__389469852;
+type IDCardPersonType__1039232116 = {#staff; #student; #teacher};
+type IDCard__604381425 =
+  {
+    cardNumber : Text;
+    createdAt : Timestamp__301639476;
+    id : IDCardId__441406233;
+    isActive : Bool;
+    issueDate : Text;
+    personId : Id__389469852;
+    personType : IDCardPersonType__1039232116;
+    qrData : Text
+  };
+type Id__389469852 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NoticeId__788551902 = Id__389469852;
+type Notice__33580935 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    date : Text;
+    id : NoticeId__788551902;
+    title : Text
+  };
+type PersonType__1064529748 = {#staff; #student; #teacher};
+type Role__926147169 = {#Admin; #Employee; #Parent; #Teacher};
+type SalaryId__908909581 = Id__389469852;
+type SalaryPersonType__712439247 = {#staff; #teacher};
+type Salary__1004437518 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    id : SalaryId__908909581;
+    month : Nat;
+    paidDate : Text;
+    personId : Id__389469852;
+    personType : SalaryPersonType__712439247;
+    year : Nat
+  };
+type SeatAssignment__477558405 = {seatNo : Text; studentId : Id__389469852};
+type SeatPlanId__140111653 = Id__389469852;
+type SeatPlan__801755921 =
+  {
+    createdAt : Timestamp__301639476;
+    examId : ExamId__730086814;
+    id : SeatPlanId__140111653;
+    roomNumber : Text;
+    seatAssignments : [SeatAssignment__477558405]
+  };
+type SliderImage__325575502 =
+  {
+    caption : Text;
+    createdAt : Timestamp__301639476;
+    displayOrder : Nat;
+    id : Id__389469852;
+    imageUrl : Text;
+    title : Text
+  };
+type StaffMember__808635045 =
+  {
+    bio : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    name : Text;
+    photoUrl : Text;
+    role : Text;
+    title : Text
+  };
+type StudentId__775542828 = Id__389469852;
+type Student__397068428 =
+  {
+    createdAt : Timestamp__301639476;
+    dateOfBirth : Text;
+    id : StudentId__775542828;
+    name : Text;
+    photoUrl : ?Text;
+    rollNumber : Nat;
+    schoolClass : Text
+  };
+type TeacherId__559754662 = Id__389469852;
+type Teacher__711758339 =
+  {
+    contact : Text;
+    createdAt : Timestamp__301639476;
+    designation : Text;
+    id : TeacherId__559754662;
+    name : Text;
+    subject : Text
+  };
+type Timestamp__301639476 = Int;
+type UserId__815087571 = Nat;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type User__841460360 =
+  {
+    createdAt : Int;
+    email : Text;
+    id : UserId__815087571;
+    var lastResetTime : Int;
+    passwordHash : Text;
+    phone : Text;
+    var pinAttempts : Nat;
+    role : Role__926147169;
+    securityAnswer : Text;
+    securityQuestion : Text;
+    username : Text
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable accountsCounter : {var nextId : Nat};
+  stable accountsState :
+    {
+      counter : {var nextId : Nat};
+      dailyExpenses : List__415060402<DailyExpense__657772989>;
+      dailyIncomes : List__415060402<DailyIncome__237914219>;
+      donations : List__415060402<Donation__945508566>;
+      feePayments : List__415060402<FeePayment__582524145>;
+      salaries : List__415060402<Salary__1004437518>
+    };
+  stable admissionCounter : {var nextId : Nat};
+  stable admissionState :
+    {
+      applications : List__415060402<AdmissionApplication__202560512>;
+      counter : {var nextId : Nat};
+      idCards : List__415060402<IDCard__604381425>
+    };
+  stable admitCards :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AdmitCard__683280072]];
+      var elementIndex : Nat__490723111
+    };
+  stable applications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AdmissionApplication__202560512]];
+      var elementIndex : Nat__490723111
+    };
+  stable articles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Article__129739089]];
+      var elementIndex : Nat__490723111
+    };
+  stable attendanceCounter : {var nextId : Nat};
+  stable attendanceRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AttendanceRecord__699091857]];
+      var elementIndex : Nat__490723111
+    };
+  stable attendanceState :
+    {
+      counter : {var nextId : Nat};
+      records : List__415060402<AttendanceRecord__699091857>
+    };
+  stable authState :
+    {
+      counter : {var nextId : Nat};
+      sessions : Map__605269027<Text, UserId__815087571>;
+      users : List__415060402<User__841460360>
+    };
+  stable contentCounter : {var nextId : Nat};
+  stable contentState :
+    {
+      articles : List__415060402<Article__129739089>;
+      counter : {var nextId : Nat};
+      faqs : List__415060402<Faq__41576200>;
+      galleryImages : List__415060402<GalleryImage__712802670>;
+      sliderImages : List__415060402<SliderImage__325575502>;
+      staffMembers : List__415060402<StaffMember__808635045>
+    };
+  stable counter : {var nextId : Nat};
+  stable dailyExpenses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyExpense__657772989]];
+      var elementIndex : Nat__490723111
+    };
+  stable dailyIncomes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyIncome__237914219]];
+      var elementIndex : Nat__490723111
+    };
+  stable donations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Donation__945508566]];
+      var elementIndex : Nat__490723111
+    };
+  stable examCounter : {var nextId : Nat};
+  stable examState :
+    {
+      admitCards : List__415060402<AdmitCard__683280072>;
+      counter : {var nextId : Nat};
+      exams : List__415060402<Exam__281711060>;
+      results : List__415060402<ExamResult__911915475>;
+      seatPlans : List__415060402<SeatPlan__801755921>
+    };
+  stable exams :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Exam__281711060]];
+      var elementIndex : Nat__490723111
+    };
+  stable faqs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Faq__41576200]];
+      var elementIndex : Nat__490723111
+    };
+  stable feePayments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FeePayment__582524145]];
+      var elementIndex : Nat__490723111
+    };
+  stable galleryImages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?GalleryImage__712802670]];
+      var elementIndex : Nat__490723111
+    };
+  stable idCards :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?IDCard__604381425]];
+      var elementIndex : Nat__490723111
+    };
+  stable notices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notice__33580935]];
+      var elementIndex : Nat__490723111
+    };
+  stable results :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExamResult__911915475]];
+      var elementIndex : Nat__490723111
+    };
+  stable salaries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Salary__1004437518]];
+      var elementIndex : Nat__490723111
+    };
+  stable schoolState :
+    {
+      counter : {var nextId : Nat};
+      notices : List__415060402<Notice__33580935>;
+      students : List__415060402<Student__397068428>;
+      teachers : List__415060402<Teacher__711758339>
+    };
+  stable seatPlans :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SeatPlan__801755921]];
+      var elementIndex : Nat__490723111
+    };
+  stable sliderImages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SliderImage__325575502]];
+      var elementIndex : Nat__490723111
+    };
+  stable staffMembers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StaffMember__808635045]];
+      var elementIndex : Nat__490723111
+    };
+  stable students :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Student__397068428]];
+      var elementIndex : Nat__490723111
+    };
+  stable teachers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Teacher__711758339]];
+      var elementIndex : Nat__490723111
+    }
+};

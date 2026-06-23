@@ -1,0 +1,21 @@
+{
+  "overview": "School management web app for Begum Nur Un Nahar Govt Primary School with a separate admin panel and public-facing website sharing the same backend.",
+  "features": [
+    "Separate admin panel build with full content control",
+    "Admin manages articles, notices, gallery, events, staff, FAQ",
+    "Admin manages attendance, accounts, exam results, ID cards",
+    "Public school website with Bengali/English toggle",
+    "Parent and teacher login with role-based access",
+    "Public exam results search and notification banners",
+    "Online admission form for new students"
+  ],
+  "category": "education",
+  "tags": [
+    "school",
+    "education",
+    "bangladesh",
+    "admin-panel",
+    "management"
+  ],
+  "last_updated": "2026-05-24T12:38:49.761Z"
+}

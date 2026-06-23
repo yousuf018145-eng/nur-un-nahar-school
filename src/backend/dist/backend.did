@@ -1,0 +1,541 @@
+type UserSummary = 
+ record {
+   createdAt: int;
+   email: text;
+   id: UserId;
+   phone: text;
+   role: Role;
+   username: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   createdAt: int;
+   email: text;
+   id: UserId;
+   phone: text;
+   role: Role;
+   username: text;
+ };
+type UserId = nat;
+type Timestamp = int;
+type TeacherInput = 
+ record {
+   contact: text;
+   designation: text;
+   name: text;
+   subject: text;
+ };
+type TeacherId = nat;
+type Teacher = 
+ record {
+   contact: text;
+   createdAt: Timestamp;
+   designation: text;
+   id: TeacherId;
+   name: text;
+   subject: text;
+ };
+type StudentInput = 
+ record {
+   dateOfBirth: text;
+   name: text;
+   photoUrl: opt text;
+   rollNumber: nat;
+   schoolClass: text;
+ };
+type StudentId = nat;
+type Student = 
+ record {
+   createdAt: Timestamp;
+   dateOfBirth: text;
+   id: StudentId;
+   name: text;
+   photoUrl: opt text;
+   rollNumber: nat;
+   schoolClass: text;
+ };
+type StaffMemberInput = 
+ record {
+   bio: text;
+   name: text;
+   photoUrl: text;
+   role: text;
+   title: text;
+ };
+type StaffMember = 
+ record {
+   bio: text;
+   createdAt: Timestamp;
+   id: Id;
+   name: text;
+   photoUrl: text;
+   role: text;
+   title: text;
+ };
+type SliderImageInput = 
+ record {
+   caption: text;
+   displayOrder: nat;
+   imageUrl: text;
+   title: text;
+ };
+type SliderImage = 
+ record {
+   caption: text;
+   createdAt: Timestamp;
+   displayOrder: nat;
+   id: Id;
+   imageUrl: text;
+   title: text;
+ };
+type SeatPlanInput = 
+ record {
+   examId: ExamId;
+   roomNumber: text;
+   seatAssignments: vec SeatAssignment;
+ };
+type SeatPlanId = nat;
+type SeatPlan = 
+ record {
+   createdAt: Timestamp;
+   examId: ExamId;
+   id: SeatPlanId;
+   roomNumber: text;
+   seatAssignments: vec SeatAssignment;
+ };
+type SeatAssignment = 
+ record {
+   seatNo: text;
+   studentId: Id;
+ };
+type SalaryPersonType = 
+ variant {
+   staff;
+   teacher;
+ };
+type SalaryInput = 
+ record {
+   amount: nat;
+   month: nat;
+   paidDate: text;
+   personId: Id;
+   personType: SalaryPersonType;
+   year: nat;
+ };
+type SalaryId = nat;
+type Salary = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   id: SalaryId;
+   month: nat;
+   paidDate: text;
+   personId: Id;
+   personType: SalaryPersonType;
+   year: nat;
+ };
+type Role = 
+ variant {
+   Admin;
+   Employee;
+   Parent;
+   Teacher;
+ };
+type Result = 
+ variant {
+   Err: text;
+   Ok: text;
+ };
+type PersonType = 
+ variant {
+   staff;
+   student;
+   teacher;
+ };
+type NoticeInput = 
+ record {
+   content: text;
+   date: text;
+   title: text;
+ };
+type NoticeId = nat;
+type Notice = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   date: text;
+   id: NoticeId;
+   title: text;
+ };
+type Id = nat;
+type IDCardPersonType = 
+ variant {
+   staff;
+   student;
+   teacher;
+ };
+type IDCardInput = 
+ record {
+   cardNumber: text;
+   issueDate: text;
+   personId: Id;
+   personType: IDCardPersonType;
+   qrData: text;
+ };
+type IDCardId = nat;
+type IDCard = 
+ record {
+   cardNumber: text;
+   createdAt: Timestamp;
+   id: IDCardId;
+   isActive: bool;
+   issueDate: text;
+   personId: Id;
+   personType: IDCardPersonType;
+   qrData: text;
+ };
+type GalleryImageInput = 
+ record {
+   description: text;
+   imageUrl: text;
+   title: text;
+ };
+type GalleryImage = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: Id;
+   imageUrl: text;
+   title: text;
+ };
+type FeePaymentInput = 
+ record {
+   amount: nat;
+   date: text;
+   description: text;
+   receiptNo: text;
+   studentId: Id;
+ };
+type FeePaymentId = nat;
+type FeePayment = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: FeePaymentId;
+   receiptNo: text;
+   studentId: Id;
+ };
+type FaqInput = 
+ record {
+   answer: text;
+   question: text;
+ };
+type Faq = 
+ record {
+   answer: text;
+   createdAt: Timestamp;
+   id: Id;
+   question: text;
+ };
+type ExamResultInput = 
+ record {
+   examId: ExamId;
+   grade: text;
+   marks: nat;
+   studentId: Id;
+   subject: text;
+   totalMarks: nat;
+ };
+type ExamResultId = nat;
+type ExamResult = 
+ record {
+   createdAt: Timestamp;
+   examId: ExamId;
+   grade: text;
+   id: ExamResultId;
+   marks: nat;
+   studentId: Id;
+   subject: text;
+   totalMarks: nat;
+ };
+type ExamInput = 
+ record {
+   endDate: text;
+   name: text;
+   schoolClass: text;
+   startDate: text;
+   year: nat;
+ };
+type ExamId = nat;
+type Exam = 
+ record {
+   createdAt: Timestamp;
+   endDate: text;
+   id: ExamId;
+   name: text;
+   schoolClass: text;
+   startDate: text;
+   year: nat;
+ };
+type DonationInput = 
+ record {
+   amount: nat;
+   date: text;
+   description: text;
+   donorName: text;
+ };
+type DonationId = nat;
+type Donation = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   donorName: text;
+   id: DonationId;
+ };
+type DailyIncomeInput = 
+ record {
+   amount: nat;
+   category: text;
+   date: text;
+   description: text;
+ };
+type DailyIncomeId = nat;
+type DailyIncome = 
+ record {
+   amount: nat;
+   category: text;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: DailyIncomeId;
+ };
+type DailyExpenseInput = 
+ record {
+   amount: nat;
+   category: text;
+   date: text;
+   description: text;
+ };
+type DailyExpenseId = nat;
+type DailyExpense = 
+ record {
+   amount: nat;
+   category: text;
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: DailyExpenseId;
+ };
+type BulkAttendanceInput = 
+ record {
+   date: text;
+   personType: PersonType;
+   records: vec record {
+                  personId: Id;
+                  present: bool;
+                };
+ };
+type AuthResult = 
+ variant {
+   Err: text;
+   Ok: record {
+         role: Role;
+         token: text;
+       };
+ };
+type AttendanceRecord = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   id: AttendanceId;
+   personId: Id;
+   personType: PersonType;
+   present: bool;
+ };
+type AttendanceInput = 
+ record {
+   date: text;
+   personId: Id;
+   personType: PersonType;
+   present: bool;
+ };
+type AttendanceId = nat;
+type ArticleInput = 
+ record {
+   body: text;
+   publishDate: text;
+   title: text;
+ };
+type Article = 
+ record {
+   body: text;
+   createdAt: Timestamp;
+   id: Id;
+   publishDate: text;
+   title: text;
+ };
+type AnnualSummary = 
+ record {
+   totalDonations: nat;
+   totalExpense: nat;
+   totalFees: nat;
+   totalIncome: nat;
+   totalSalaries: nat;
+   year: nat;
+ };
+type AdmitCardInput = 
+ record {
+   examDate: text;
+   examId: ExamId;
+   roomNumber: text;
+   seatNumber: text;
+   studentId: Id;
+ };
+type AdmitCardId = nat;
+type AdmitCard = 
+ record {
+   createdAt: Timestamp;
+   examDate: text;
+   examId: ExamId;
+   id: AdmitCardId;
+   roomNumber: text;
+   seatNumber: text;
+   studentId: Id;
+ };
+type AdmissionApplicationInput = 
+ record {
+   address: text;
+   dateOfBirth: text;
+   fatherName: text;
+   motherName: text;
+   phone: text;
+   schoolClass: text;
+   studentName: text;
+ };
+type AdmissionApplicationId = nat;
+type AdmissionApplication = 
+ record {
+   address: text;
+   dateOfBirth: text;
+   fatherName: text;
+   id: AdmissionApplicationId;
+   motherName: text;
+   phone: text;
+   schoolClass: text;
+   studentId: opt Id;
+   studentName: text;
+   submittedAt: Timestamp;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addAdmitCard: (input: AdmitCardInput) -> (AdmitCard);
+  addArticle: (input: ArticleInput) -> (Article);
+  addDailyExpense: (input: DailyExpenseInput) -> (DailyExpense);
+  addDailyIncome: (input: DailyIncomeInput) -> (DailyIncome);
+  addDonation: (input: DonationInput) -> (Donation);
+  addExam: (input: ExamInput) -> (Exam);
+  addExamResult: (input: ExamResultInput) -> (ExamResult);
+  addFaq: (input: FaqInput) -> (Faq);
+  addFeePayment: (input: FeePaymentInput) -> (FeePayment);
+  addGalleryImage: (input: GalleryImageInput) -> (GalleryImage);
+  addNotice: (input: NoticeInput) -> (Notice);
+  addSalary: (input: SalaryInput) -> (Salary);
+  addSliderImage: (input: SliderImageInput) -> (SliderImage);
+  addStaffMember: (input: StaffMemberInput) -> (StaffMember);
+  addStudent: (input: StudentInput) -> (Student);
+  addTeacher: (input: TeacherInput) -> (Teacher);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  bulkMarkAttendance: (input: BulkAttendanceInput) -> (vec AttendanceRecord);
+  deactivateIDCard: (id: IDCardId) -> (bool);
+  deleteArticle: (id: nat) -> (bool);
+  deleteDailyExpense: (id: DailyExpenseId) -> (bool);
+  deleteDailyIncome: (id: DailyIncomeId) -> (bool);
+  deleteDonation: (id: DonationId) -> (bool);
+  deleteExam: (id: ExamId) -> (bool);
+  deleteExamResult: (id: ExamResultId) -> (bool);
+  deleteFaq: (id: nat) -> (bool);
+  deleteFeePayment: (id: FeePaymentId) -> (bool);
+  deleteGalleryImage: (id: nat) -> (bool);
+  deleteNotice: (id: NoticeId) -> (bool);
+  deleteSalary: (id: SalaryId) -> (bool);
+  deleteSliderImage: (id: nat) -> (bool);
+  deleteStaffMember: (id: nat) -> (bool);
+  deleteStudent: (id: StudentId) -> (bool);
+  deleteTeacher: (id: TeacherId) -> (bool);
+  getAdmissionApplication: (id: AdmissionApplicationId) ->
+   (opt AdmissionApplication) query;
+  getAdmitCard: (examId: ExamId, studentId: Id) -> (opt AdmitCard) query;
+  getAnnualSummary: (year: nat) -> (AnnualSummary) query;
+  getArticle: (id: nat) -> (opt Article) query;
+  getAttendanceByDate: (date: text, personType: opt PersonType) ->
+   (vec AttendanceRecord) query;
+  getAttendanceHistory: (personId: Id, personType: PersonType, fromDate:
+   opt text, toDate: opt text) -> (vec AttendanceRecord) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getExam: (id: ExamId) -> (opt Exam) query;
+  getIDCard: (personId: Id, personType: IDCardPersonType) ->
+   (opt IDCard) query;
+  getNoticeCount: () -> (nat) query;
+  getProfile: (token: text) -> (opt UserProfile) query;
+  getSeatPlan: (examId: ExamId, roomNumber: text) -> (opt SeatPlan) query;
+  getStudent: (id: StudentId) -> (opt Student) query;
+  getStudentCount: () -> (nat) query;
+  getTeacherCount: () -> (nat) query;
+  isCallerAdmin: () -> (bool) query;
+  issueIDCard: (input: IDCardInput) -> (IDCard);
+  listAdmissionApplications: () -> (vec AdmissionApplication) query;
+  listAdmitCards: (examId: ExamId) -> (vec AdmitCard) query;
+  listArticles: () -> (vec Article) query;
+  listDailyExpenses: (fromDate: opt text, toDate: opt text) ->
+   (vec DailyExpense) query;
+  listDailyIncomes: (fromDate: opt text, toDate: opt text) ->
+   (vec DailyIncome) query;
+  listDonations: (year: opt nat) -> (vec Donation) query;
+  listExamResults: (examId: opt ExamId, studentId: opt Id) ->
+   (vec ExamResult) query;
+  listExams: (schoolClass: opt text, year: opt nat) -> (vec Exam) query;
+  listFaqs: () -> (vec Faq) query;
+  listFeePayments: (studentId: opt nat) -> (vec FeePayment) query;
+  listGalleryImages: () -> (vec GalleryImage) query;
+  listIDCards: (personType: opt IDCardPersonType) -> (vec IDCard) query;
+  listNotices: () -> (vec Notice) query;
+  listSalaries: (personId: opt nat, year: opt nat) -> (vec Salary) query;
+  listSeatPlans: (examId: ExamId) -> (vec SeatPlan) query;
+  listSliderImages: () -> (vec SliderImage) query;
+  listStaffMembers: () -> (vec StaffMember) query;
+  listStudents: (schoolClass: opt text) -> (vec Student) query;
+  listTeachers: () -> (vec Teacher) query;
+  listUsers: () -> (vec UserSummary);
+  login: (identifier: text, password: text) -> (AuthResult);
+  logout: (token: text) -> (Result);
+  markAttendance: (input: AttendanceInput) -> (AttendanceRecord);
+  resetPassword: (identifier: text, answer: text, newPassword: text) ->
+   (Result);
+  setSeatPlan: (input: SeatPlanInput) -> (SeatPlan);
+  signup: (username: text, email: text, phone: text, password: text, role:
+   Role, securityQuestion: text, securityAnswer: text) -> (AuthResult);
+  submitAdmissionApplication: (input: AdmissionApplicationInput) ->
+   (AdmissionApplication);
+  updateArticle: (id: nat, input: ArticleInput) -> (bool);
+  updateAttendance: (id: AttendanceId, present: bool) -> (bool);
+  updateExam: (id: ExamId, input: ExamInput) -> (bool);
+  updateFaq: (id: nat, input: FaqInput) -> (bool);
+  updateGalleryImage: (id: nat, input: GalleryImageInput) -> (bool);
+  updateNotice: (id: NoticeId, input: NoticeInput) -> (bool);
+  updateSliderImage: (id: nat, input: SliderImageInput) -> (bool);
+  updateStaffMember: (id: nat, input: StaffMemberInput) -> (bool);
+  updateStudent: (id: StudentId, input: StudentInput) -> (bool);
+  updateStudentPhoto: (id: StudentId, photoUrl: opt text) -> (bool);
+  updateTeacher: (id: TeacherId, input: TeacherInput) -> (bool);
+  updateUserRole: (userId: UserId, newRole: Role) -> (Result);
+}
